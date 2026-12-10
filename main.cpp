@@ -63,22 +63,21 @@ int main(){
             if(partes.size() != 2){
                 cout << "(error) ERR wrong number of arguments for 'get' command" << endl;
             }
-            
+                       
+            else{
             //procura a chave no expira. Se achou e ja venceu, apaga nos 2 maps
             auto venc = expira.find(partes[1]);
             if(venc != expira.end() && chrono::steady_clock::now() > venc->second){
                 banco.erase(partes[1]);
                 expira.erase(partes[1]);
             }
-
-            else{
-                auto it = banco.find(partes[1]);
-                if(it != banco.end()){
-                    cout << "\"" + it->second + "\"" << endl;
-                } else {
-                    cout << "(nil)" << endl;
-                }
+            auto it = banco.find(partes[1]);
+            if(it != banco.end()){
+                cout << "\"" + it->second + "\"" << endl;
+            } else {
+                cout << "(nil)" << endl;
             }
+        }
         }
 
         else if(partes[0] == "DEL" || partes[0] == "Del" || partes[0] == "del"){
