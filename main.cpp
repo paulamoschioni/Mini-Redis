@@ -2,8 +2,21 @@
 #include <unordered_map> 
 #include <sstream>
 #include <vector>
+#include <chrono>
 using namespace std;
 unordered_map<string, string> banco;
+unordered_map<string, chrono::steady_clock::time_point> expira;
+
+
+int converteInteiro(string s){
+    int tam = s.length();
+    int soma = 0;
+    for(int i = 0; i < tam; i++){
+        int digito = s[i] - '0';
+        soma = soma * 10 + digito;
+    }
+    return soma;
+}
 
 int main(){ 
     string comando;
@@ -27,18 +40,35 @@ int main(){
 
         else if(partes[0] == "SET" || partes[0] == "Set" || partes[0] == "set"){
             //validando numeros de partes
-            if(partes.size() != 3){
+            if(partes.size() != 3 && partes.size() != 5){
                 cout << "(error) ERR wrong number of arguments for 'set' command" << endl;
+            }
+            else if(partes.size() == 5 && partes[3] != "EX"){
+                cout << "(error) ERR syntax error" << endl;
             }
             else{
                 banco[partes[1]] = partes[2];
-                cout << "OK"<< endl;
+
+                if(partes.size() == 5){
+                    int segundos = converteInteiro(partes[4]);
+                    expira[partes[1]] = chrono::steady_clock::now() + chrono::seconds(segundos);
+                } else {
+                    expira.erase(partes[1]);        //sem EX, a chave passa a durar p/ sempre
+                }
+                cout << "OK" << endl;
             }
         }
 
         else if(partes[0] == "GET" || partes[0] == "Get" || partes[0] == "get"){
             if(partes.size() != 2){
                 cout << "(error) ERR wrong number of arguments for 'get' command" << endl;
+            }
+            
+            //procura a chave no expira. Se achou e ja venceu, apaga nos 2 maps
+            auto venc = expira.find(partes[1]);
+            if(venc != expira.end() && chrono::steady_clock::now() > venc->second){
+                banco.erase(partes[1]);
+                expira.erase(partes[1]);
             }
 
             else{
@@ -57,7 +87,9 @@ int main(){
             } 
         
             else {
-                    cout << "(Integer)" << banco.erase(partes[1]) << endl;
+                    cout << "(integer) " << banco.erase(partes[1]) << endl;
+                    cout << "(integer) " << expira.erase(partes[1]) << endl;
+                    
             } 
         }
 
