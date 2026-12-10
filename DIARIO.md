@@ -23,11 +23,24 @@ OBS:
 **Decisões técnicas feitas:**
 
 -> antes: era impossível lançar erro caso a pessoa, por exemplo, digitasse apenas SET e enter, ou apenas SET chave e enter... Então, foi preciso subtituir o "cin >> comando" por uma forma de leitura por strings seguida de uma transformação para vetor. Assim partes[0] = comando, partes[1] = chave, partes[2] = valor. 
+-> o DEL não precisa de tratamento caso a chave digitada não exista, porque o (Integer) 0 ou 1 já diz se existia ou não.
+(Integer)1     ← linha 90: apagou do banco
+(Integer)0     ← linha 91: não estava no expira
+
+**Conceitos aprendidos:**
+
+-> "stringstream ss(linha)" : é como um cin, mas com fila de palavras da entrada vem de uma string.
 
 
+## 10/12/2026 - Etapa 3(data de expiração)
+**Decisões técnicas feitas:**
+
+-> no GET, se a chave for encontrada no mapa expira e a chave tiver vencido, deve-se apagar dos dois mapas
 
 
 
 **Conceitos aprendidos:**
 
--> "stringstream ss(linha)" : é como um cin, mas com fila de palavras da entrada vem de uma string.
+-> "unordered_map<string, chrono::steady_clock::time_point> expira;": essa linha é responsável por criar um novo mapa que expira no momento em que ela vence 
+
+-> "expira[partes[1]] = chrono::steady_clock::now() + chrono::seconds(segundos);": esse pedaço significa que é para guardar no mapa de expirações quando somar o momento de agora + os segundos recebidos
