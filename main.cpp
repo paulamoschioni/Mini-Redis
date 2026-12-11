@@ -12,6 +12,9 @@ int converteInteiro(string s){
     int tam = s.length();
     int soma = 0;
     for(int i = 0; i < tam; i++){
+         if(s[i] < '0' || s[i] > '9'){    // não é dígito
+            return -1;                   
+        }
         int digito = s[i] - '0';
         soma = soma * 10 + digito;
     }
@@ -46,16 +49,20 @@ int main(){
             else if(partes.size() == 5 && partes[3] != "EX"){
                 cout << "(error) ERR syntax error" << endl;
             }
-            else{
+            else if(partes.size() == 3){
                 banco[partes[1]] = partes[2];
-
-                if(partes.size() == 5){
-                    int segundos = converteInteiro(partes[4]);
-                    expira[partes[1]] = chrono::steady_clock::now() + chrono::seconds(segundos);
-                } else {
-                    expira.erase(partes[1]);        //sem EX, a chave passa a durar p/ sempre
-                }
+                expira.erase(partes[1]);
                 cout << "OK" << endl;
+            }
+            else{
+                int segundos = converteInteiro(partes[4]);
+                if(segundos == -1){
+                    cout << "(error) ERR value is not an integer or out of range" << endl;
+                } else {
+                    banco[partes[1]] = partes[2];
+                    expira[partes[1]] = chrono::steady_clock::now() + chrono::seconds(segundos);
+                    cout << "OK" << endl;    
+                }
             }
         }
 
