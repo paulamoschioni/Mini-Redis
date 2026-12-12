@@ -53,7 +53,14 @@ OBS:
 -> O mais natural para mim, foi pensar no formato 
 " Nome: Paula
   Cidade: BH .... ", 
-  mas como o interpretador >> para de ler em espaço ou em quebra de linha. Então ao n
+mas o `>>` só para em espaço ou quebra de linha.
+Ele leria a chave como `"nome:"` (com os dois-pontos), e o `GET nome` não acharia nada.
+Sem espaço (`nome:Paula`) é pior: a linha inteira vira a chave e os pares ficam desencontrados.
+
+
+**Limitação:** valores com espaço (`Paula Silva`) não funcionariam nesse formato.
+Por enquanto não é problema, porque o SET também não aceita.
+
 
 **Conceitos aprendidos:**
 
