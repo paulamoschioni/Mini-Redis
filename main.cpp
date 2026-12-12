@@ -3,6 +3,7 @@
 #include <sstream>
 #include <vector>
 #include <chrono>
+#include <fstream>
 using namespace std;
 unordered_map<string, string> banco;
 unordered_map<string, chrono::steady_clock::time_point> expira;

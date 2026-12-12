@@ -44,3 +44,18 @@ OBS:
 -> "unordered_map<string, chrono::steady_clock::time_point> expira;": essa linha é responsável por criar um novo mapa que expira no momento em que ela vence 
 
 -> "expira[partes[1]] = chrono::steady_clock::now() + chrono::seconds(segundos);": esse pedaço significa que é para guardar no mapa de expirações quando somar o momento de agora + os segundos recebidos
+
+
+## 12/12/2026 - Etapa 4(persistência)
+**Decisões técnicas feitas:**
+
+-> Como o banco é na memória RAM, ao desligar o computador as infos são perdidas. Então nessa etapa, criarei um arquivo que salva as informações do banco.
+-> O mais natural para mim, foi pensar no formato 
+" Nome: Paula
+  Cidade: BH .... ", 
+  mas como o interpretador >> para de ler em espaço ou em quebra de linha. Então ao n
+
+**Conceitos aprendidos:**
+
+-> " ofstream arq("dados.txt") + arq << x " : escrever em arquivo 
+-> " ifstream arq("dados.txt") + arq >> x " : ler em arquivo
