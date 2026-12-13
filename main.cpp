@@ -8,6 +8,25 @@ using namespace std;
 unordered_map<string, string> banco;
 unordered_map<string, chrono::steady_clock::time_point> expira;
 
+void carregarBanco(){
+    //le p arquivo se ele existir
+    ifstream arq("dados.txt");
+    if(!arq.is_open()){
+        cout << "Arquivo não existe.";
+        return;
+    }
+
+    string chave, valor;
+    while(arq >> chave >> valor){
+        banco[chave] = valor;
+    }
+
+}
+
+
+void salvarBanco(){
+    
+}
 
 int converteInteiro(string s){
     int tam = s.length();
@@ -25,6 +44,7 @@ int converteInteiro(string s){
 int main(){ 
     string comando;
 
+    carregarBanco();
 
     while(comando != "QUIT"){
     cout << "> ";
@@ -110,6 +130,8 @@ int main(){
         }
  
     }        
+
+    salvarBanco();
 
     return 0;
 }
