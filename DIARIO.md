@@ -56,7 +56,8 @@ OBS:
 mas o `>>` só para em espaço ou quebra de linha.
 Ele leria a chave como `"nome:"` (com os dois-pontos), e o `GET nome` não acharia nada.
 Sem espaço (`nome:Paula`) é pior: a linha inteira vira a chave e os pares ficam desencontrados.
-
+-> Agora, com a data de vencimento, no arquivo vai ter uma coluna que diz respeito a isso. Ex:
+nome Paula **0**.
 
 **Limitação:** valores com espaço (`Paula Silva`) não funcionariam nesse formato.
 Por enquanto não é problema, porque o SET também não aceita.
@@ -66,3 +67,5 @@ Por enquanto não é problema, porque o SET também não aceita.
 
 -> " ofstream arq("dados.txt") + arq << x " : escrever em arquivo 
 -> " ifstream arq("dados.txt") + arq >> x " : ler em arquivo
+-> "steady_clock" : mostra quanto tempo tem que ligou o PC
+-> "time(nullptr)": mostra o dia de acordo com uma data fixa (desde 1 de Janeiro de 1970)
