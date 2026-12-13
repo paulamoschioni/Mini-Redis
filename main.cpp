@@ -4,6 +4,7 @@
 #include <vector>
 #include <chrono>
 #include <fstream>
+#include <ctime>
 using namespace std;
 unordered_map<string, string> banco;
 unordered_map<string, chrono::steady_clock::time_point> expira;
@@ -17,8 +18,19 @@ void carregarBanco(){
     }
 
     string chave, valor;
-    while(arq >> chave >> valor){
-        banco[chave] = valor;
+    long long data;
+    while(arq >> chave >> valor >> data){
+        
+        if(data == 0){
+            banco[chave] = valor;
+        }
+        else{
+            long long faltam = data - time(nullptr);
+            if(faltam > 0){
+                banco[chave] = valor;
+                expira[chave] = chrono::steady_clock::now() + chrono::seconds(faltam);
+            }
+        }
     }
 
 }
@@ -28,7 +40,15 @@ void salvarBanco(){
     ofstream arq("dados.txt");
 
     for(auto par : banco){
-        arq << par.first << " " << par.second << endl;
+       long long data = 0;
+        
+        auto vencData = expira.find(par.first);
+        if(vencData != expira.end()){
+            long long faltam = chrono::duration_cast<chrono::seconds>(vencData->second - chrono::steady_clock::now()).count();
+            data = time(nullptr) + faltam;
+            }
+
+            arq << par.first << " " << par.second << " " << data << endl;
     }
 }
 
