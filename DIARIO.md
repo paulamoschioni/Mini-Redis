@@ -58,6 +58,8 @@ Ele leria a chave como `"nome:"` (com os dois-pontos), e o `GET nome` não achar
 Sem espaço (`nome:Paula`) é pior: a linha inteira vira a chave e os pares ficam desencontrados.
 -> Agora, com a data de vencimento, no arquivo vai ter uma coluna que diz respeito a isso. Ex:
 nome Paula **0**.
+-> O salvarBanco converte cronômetro → calendário (porque o calendário sobrevive ao PC desligado), e o carregarBanco converte calendário → cronômetro (porque o resto do programa trabalha com o cronômetro)
+
 
 **Limitação:** valores com espaço (`Paula Silva`) não funcionariam nesse formato.
 Por enquanto não é problema, porque o SET também não aceita.
