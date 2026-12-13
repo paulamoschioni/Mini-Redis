@@ -25,7 +25,11 @@ void carregarBanco(){
 
 
 void salvarBanco(){
-    
+    ofstream arq("dados.txt");
+
+    for(auto par : banco){
+        arq << par.first << " " << par.second << endl;
+    }
 }
 
 int converteInteiro(string s){
