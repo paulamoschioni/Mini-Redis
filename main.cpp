@@ -5,9 +5,11 @@
 #include <chrono>
 #include <fstream>
 #include <ctime>
+#include <deque>
 using namespace std;
 unordered_map<string, string> banco;
 unordered_map<string, chrono::steady_clock::time_point> expira;
+unordered_map<string, deque<string>> listas;
 
 void carregarBanco(){
     //le p arquivo se ele existir
@@ -138,10 +140,19 @@ int main(){
             } 
         
             else {
-                    cout << "(integer) " << banco.erase(partes[1]) << endl;
-                    cout << "(integer) " << expira.erase(partes[1]) << endl;
-                    
-            } 
+                    cout << "(integer) " << banco.erase(partes[1]) << endl;                
+                    expira.erase(partes[1]);
+                } 
+        }
+
+        else if(partes[0] == "LPUSH" ||partes[0] == "Lpush" || partes[0] == "lpush" ){
+            if(partes.size() != 3){
+                cout << "(error) ERR wrong number of arguments for 'lpush' command" << endl;
+            }
+            else{
+                listas[partes[1]].push_front(partes[2]);
+                cout << "(integer) " << listas[partes[1]].size() << endl; 
+            }
         }
 
         else if(partes[0] == "QUIT" || partes[0] == "Quit" || partes[0] == "quit"){
