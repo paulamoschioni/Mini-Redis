@@ -71,3 +71,19 @@ Por enquanto não é problema, porque o SET também não aceita.
 -> " ifstream arq("dados.txt") + arq >> x " : ler em arquivo
 -> "steady_clock" : mostra quanto tempo tem que ligou o PC
 -> "time(nullptr)": mostra o dia de acordo com uma data fixa (desde 1 de Janeiro de 1970)
+
+
+
+## 13/12/2026 - Etapa 5( Listas: LPUSH, LPOP, LRANGE )
+**Decisões técnicas feitas:**
+
+-> se a pessoa digitasse na entrada "SET nome Paula    +  LPUSH nome x", a chave NOME estaria no banco e em lista
+->
+
+
+**Conceitos aprendidos:**
+
+-> LPUSH: coloca em uma lista os valores de uma mesma categoria e imprime o tamanho da lista
+-> LRANGE: mostra de forma numerada a lista de uma chave 
+-> LPOP: tira o item da frente da lista
+-> 

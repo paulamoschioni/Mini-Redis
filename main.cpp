@@ -117,7 +117,9 @@ int main(){
             if(partes.size() != 2){
                 cout << "(error) ERR wrong number of arguments for 'get' command" << endl;
             }
-                       
+            else if(listas.count(partes[1]) == 1){
+                cout << "(error) WRONGTYPE Operation against a key holding the wrong kind of value" << endl;
+            }        
             else{
             //procura a chave no expira. Se achou e ja venceu, apaga nos 2 maps
             auto venc = expira.find(partes[1]);
@@ -140,7 +142,7 @@ int main(){
             } 
         
             else {
-                    cout << "(integer) " << banco.erase(partes[1]) << endl;                
+                    cout << "(integer) " << banco.erase(partes[1]) + listas.erase(partes[1]) << endl;
                     expira.erase(partes[1]);
                 } 
         }
@@ -148,6 +150,9 @@ int main(){
         else if(partes[0] == "LPUSH" ||partes[0] == "Lpush" || partes[0] == "lpush" ){
             if(partes.size() != 3){
                 cout << "(error) ERR wrong number of arguments for 'lpush' command" << endl;
+            }
+            else if(banco.count(partes[1]) == 1){                       // a chave está no banco?
+                    cout << "(error) WRONGTYPE Operation against a key holding the wrong kind of value" << endl;
             }
             else{
                 listas[partes[1]].push_front(partes[2]);
@@ -163,6 +168,9 @@ int main(){
                 auto it = listas.find(partes[1]);
                 if(it == listas.end()){
                     cout << "(empty array)" << endl;
+                }
+                else if(banco.count(partes[1]) == 1){                       // a chave está no banco?
+                    cout << "(error) WRONGTYPE Operation against a key holding the wrong kind of value" << endl;
                 }
                 else{
                     for(int i = 0; i < it->second.size(); i++){
@@ -182,6 +190,9 @@ int main(){
                 if(it == listas.end()){
                     cout << "(nil)" << endl;
                 }
+                else if(banco.count(partes[1]) == 1){                       // a chave está no banco?
+                    cout << "(error) WRONGTYPE Operation against a key holding the wrong kind of value" << endl;
+                }
                 else{       //lpop apaga o primeiro item
                     string primeiro = it->second.front();
                     it->second.pop_front();
@@ -194,7 +205,7 @@ int main(){
             }
         }
 
-        
+
         else if(partes[0] == "QUIT" || partes[0] == "Quit" || partes[0] == "quit"){
             comando = "QUIT";
             cout << "OK" << endl;
