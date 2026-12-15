@@ -77,8 +77,7 @@ Por enquanto não é problema, porque o SET também não aceita.
 ## 13/12/2026 - Etapa 5( Listas: LPUSH, LPOP, LRANGE )
 **Decisões técnicas feitas:**
 
--> se a pessoa digitasse na entrada "SET nome Paula    +  LPUSH nome x", a chave NOME estaria no banco e em lista
-->
+-> se a pessoa digitasse na entrada "SET nome Paula    +  LPUSH nome x", a chave NOME estaria no banco e na lista, por isso, foi adicionada uma conferência para verificação dessa questão.
 
 
 **Conceitos aprendidos:**
