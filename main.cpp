@@ -26,6 +26,24 @@ void salvarListas(){
 } 
 
 
+void carregarListas(){
+    ifstream arq("listas.txt");
+    if(!arq.is_open()){
+        return;
+    }
+
+    string chave;
+    size_t n;
+    while(arq >> chave >> n){                         
+        for(size_t i = 0; i < n; i++){       
+            string valor;
+            arq >> valor;
+            listas[chave].push_back(valor);          
+        }
+    }
+}
+
+
 void carregarBanco(){
     //le p arquivo se ele existir
     ifstream arq("dados.txt");
@@ -86,6 +104,7 @@ int main(){
     string comando;
 
     carregarBanco();
+    carregarListas();
 
     while(comando != "QUIT"){
     cout << "> ";
@@ -233,6 +252,6 @@ int main(){
     }        
 
     salvarBanco();
-
+    salvarListas();
     return 0;
 }
