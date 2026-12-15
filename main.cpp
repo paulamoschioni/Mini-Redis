@@ -11,6 +11,21 @@ unordered_map<string, string> banco;
 unordered_map<string, chrono::steady_clock::time_point> expira;
 unordered_map<string, deque<string>> listas;
 
+void salvarListas(){
+    ofstream arq("listas.txt");
+
+    for(auto par : listas){
+        arq << par.first << " " << par.second.size();
+
+        for(size_t i = 0; i < par.second.size(); i++){
+            arq << " " << par.second[i]; 
+        }
+
+        arq << endl;                                 
+    }
+} 
+
+
 void carregarBanco(){
     //le p arquivo se ele existir
     ifstream arq("dados.txt");
