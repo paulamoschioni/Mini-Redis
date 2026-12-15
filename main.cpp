@@ -155,6 +155,24 @@ int main(){
             }
         }
 
+        else if(partes[0] == "LRANGE" ||partes[0] == "Lrange" || partes[0] == "lrange"){
+            if(partes.size() != 4) {
+                cout << "(error) ERR wrong number of arguments for 'lrange' command" << endl;
+            }
+            else{
+                auto it = listas.find(partes[1]);
+                if(it == listas.end()){
+                    cout << "(empty array)" << endl;
+                }
+                else{
+                    for(int i = 0; i < it->second.size(); i++){
+                        cout << i + 1 << ") \"" << it->second[i] << "\"" << endl;
+                    }
+                }
+            }
+
+        }
+
         else if(partes[0] == "QUIT" || partes[0] == "Quit" || partes[0] == "quit"){
             comando = "QUIT";
             cout << "OK" << endl;
