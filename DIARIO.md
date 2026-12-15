@@ -78,11 +78,15 @@ Por enquanto não é problema, porque o SET também não aceita.
 **Decisões técnicas feitas:**
 
 -> se a pessoa digitasse na entrada "SET nome Paula    +  LPUSH nome x", a chave NOME estaria no banco e na lista, por isso, foi adicionada uma conferência para verificação dessa questão.
+->Cada lista tem um tamanho diferente, então gravo o tamanho antes dos valores:
 
+    t 3 c b a
+
+Assim o carregar sabe exatamente quantos valores ler.
+Usei um arquivo separado (`listas.txt`) pra não mudar o formato do `dados.txt`, que já funcionava.
 
 **Conceitos aprendidos:**
 
 -> LPUSH: coloca em uma lista os valores de uma mesma categoria e imprime o tamanho da lista
 -> LRANGE: mostra de forma numerada a lista de uma chave 
 -> LPOP: tira o item da frente da lista
--> 

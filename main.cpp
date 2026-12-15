@@ -133,6 +133,7 @@ int main(){
             else if(partes.size() == 3){
                 banco[partes[1]] = partes[2];
                 expira.erase(partes[1]);
+                listas.erase(partes[1]); 
                 cout << "OK" << endl;
             }
             else{
