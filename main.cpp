@@ -173,6 +173,28 @@ int main(){
 
         }
 
+        else if(partes[0] == "LPOP" ||partes[0] == "Lpop" || partes[0] == "lpop"){
+            if(partes.size() != 2){
+                cout << "(error) ERR wrong number of arguments for 'lrange' command" << endl;
+            }
+            else{
+                auto it = listas.find(partes[1]);
+                if(it == listas.end()){
+                    cout << "(nil)" << endl;
+                }
+                else{       //lpop apaga o primeiro item
+                    string primeiro = it->second.front();
+                    it->second.pop_front();
+                    cout << "\"" << primeiro << "\"" << endl;
+
+                    if(it->second.size() == 0){
+                        listas.erase(partes[1]);
+                    }
+                }
+            }
+        }
+
+        
         else if(partes[0] == "QUIT" || partes[0] == "Quit" || partes[0] == "quit"){
             comando = "QUIT";
             cout << "OK" << endl;
