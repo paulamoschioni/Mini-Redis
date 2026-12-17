@@ -90,3 +90,63 @@ Usei um arquivo separado (`listas.txt`) pra não mudar o formato do `dados.txt`,
 -> LPUSH: coloca em uma lista os valores de uma mesma categoria e imprime o tamanho da lista
 -> LRANGE: mostra de forma numerada a lista de uma chave 
 -> LPOP: tira o item da frente da lista
+
+
+## 15/12/2026 - Etapa 6 (Rede) - em andamento
+**O que é rede:**
+
+-> Rede é o jeito de dois programas (ou computadores) conversarem, mandando dados de um pro outro. Um lado pede (o **cliente**) e o outro responde (o **servidor**).
+-> Na etapa 6, o mini Redis deixa de ouvir só o teclado e passa a ouvir **outros programas**: um cliente manda "SET nome Paula" pela rede, o servidor executa e devolve "OK". Dá pra fazer tudo dentro do meu notebook, sem internet.
+
+**Decisões técnicas feitas:**
+
+-> 6a (refatoração): antes, cada comando fazia o trabalho E o cout juntos. No servidor, a resposta tem que voltar pro cliente pela rede, e não aparecer na tela do servidor. Então criei a função `string executar(vector<string> partes)`, que **devolve** a resposta com `return` em vez de imprimir. Assim cada comando é escrito uma vez só e serve tanto pro teclado (cout) quanto pra rede (send). Não reescrevi nada: foi recortar o bloco de if/else do main, colar no executar e trocar cada cout por return.
+-> O QUIT ficou fora do executar, no main, porque ele precisa encerrar o while, e uma função não consegue dar break num loop que está fora dela.
+-> O executar precisa ficar **abaixo** do converteInteiro, porque no C++ uma função só enxerga as que foram escritas acima dela.
+-> Bugs corrigidos durante a 6a:
+   - SET com EX não apagava a lista (faltava o listas.erase).
+   - A mensagem de erro do LPOP dizia 'lrange'.
+   - LRANGE e LPOP numa chave de string respondiam "(empty array)" e "(nil)" em vez de WRONGTYPE, porque a checagem do banco vinha depois da do listas. Troquei a ordem dos if.
+   - O for do LRANGE usava int i (warning); troquei por size_t.
+-> 6b (próximo passo): separar o loop do teclado numa função `modoTeclado()` e criar uma `modoServidor()`. São duas "portas de entrada" para os comandos:
+   - modo teclado: eu digito no mesmo terminal, o comando chega pelo getline e a resposta sai no cout.
+   - modo servidor: outro programa (telnet, e depois o meu cliente.cpp) manda o comando pela rede, ele chega pelo recv e a resposta volta pelo send. A janela do servidor não recebe nada do teclado, só fica esperando conexão na porta 6379.
+   - Mantive o modo teclado pra continuar tendo um jeito fácil de testar, sem precisar abrir dois terminais. Os dois usam o mesmo executar.
+
+**Conceitos aprendidos:**
+
+-> Cliente: quem pede. Servidor: quem atende e responde.
+-> IP: identifica qual computador ("127.0.0.1" = este mesmo computador).
+-> Porta: identifica qual programa dentro do computador (o Redis usa a 6379). É como prédio (IP) e apartamento (porta).
+-> Socket: a "ponta" da conexão que o programa usa pra mandar e receber dados (o telefone).
+-> TCP: as regras que garantem que os dados chegam inteiros e na ordem. Mas ele entrega um **fluxo de bytes**, não mensagens: um comando pode chegar grudado no outro ou picado. Por isso o fim de cada comando é marcado pelo "\n".
+-> Roteiro do servidor: socket() (comprar o telefone) → bind() (ligar no ramal) → listen() (deixar pronto pra tocar) → accept() (atender) → recv()/send() (ouvir/falar) → close() (desligar).
+-> No Windows, essas funções vêm da biblioteca Winsock (#include <winsock2.h>), que precisa do WSAStartup no começo e do -lws2_32 na hora de compilar.
+-> "return" sai da função na hora: o que estiver depois dele não roda (por isso no DEL e no LPOP as limpezas vieram pra antes do return).
+-> "to_string(n)": transforma número em string, porque o + de string não funciona com número.
+
+
+
+## 10/12/2026 - Etapa 6(Redes)
+**Decisões técnicas feitas:**
+
+-> a função executar (por que existe e como foi feita), por que o QUIT ficou no main, os 4 bugs corrigidos e a ideia das duas "portas de entrada" (modoTeclado e modoServidor), incluindo o motivo de manter o modo teclado.
+-> com "int main(int argc, char* argv[])" o programa, pela chamada no terminal escolhe modo teclado ou modo servidor. 
+      .\mini-redis            → modo teclado
+      .\mini-redis servidor   → modo servidor
+
+
+
+**Conceitos aprendidos:**
+
+-> IP: endereço do computador
+-> porta: diz qual programa dentro do computador
+-> socket: liga um programa a outro programa. Manda dados por ele com "send" e recebe com "recv"
+-> TCP: regras que garantem que os dados cheguem inteiros e na ordem
+
+-> socket() : cria a "ponte entre 2 programas"
+-> bind() : prende ele numa porta
+-> listen() : começa a aceitar conexões
+-> accept() : espera e aceita um cliente 
+-> recv()/send() : recebe/ manda dados
+-> closesoket() : encerra a conexão
