@@ -231,11 +231,10 @@ string executar(vector<string> partes) {
     }
 }
 
-int main(){
-    string comando;
 
-    carregarBanco();
-    carregarListas();
+//essa funcao le
+void modoTeclado(){
+    string comando;
 
     while(comando != "QUIT"){
         cout << "> ";
@@ -259,6 +258,27 @@ int main(){
             cout << executar(partes) << endl;
         }
     }
+
+}
+
+
+void modoServidor(){
+    cout << "Modo servidor!" << endl;
+}
+
+int main(int numArgs, char* args[]){        //numArgs = numero de argumentos no terminal 
+                                            // args = string com comando digitado pelo terminal   
+
+    carregarBanco();
+    carregarListas();
+
+    if(numArgs > 1 && (string(args[1]) == "servidor" || string(args[1]) == "Servidor" || string(args[1]) == "SERVIDOR")){
+        modoServidor();
+    }
+    else{
+        modoTeclado();
+    }
+
 
     salvarBanco();
     salvarListas();
