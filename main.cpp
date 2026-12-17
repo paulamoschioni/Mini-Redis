@@ -263,7 +263,33 @@ void modoTeclado(){
 
 
 void modoServidor(){
+    // ligar ao winsock
+    WSADATA wsa;
+    WSAStartup(MAKEWORD(2, 2), &wsa);
+
+    //socket() conexao
+    SOCKET servidor = socket(AF_INET, SOCK_STREAM, 0);
+    
+    //bind()    
+    sockaddr_in endereco;
+    endereco.sin_family = AF_INET;
+    endereco.sin_port = htons(6379);
+    endereco.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    bind(servidor, (sockaddr*)&endereco, sizeof(endereco));
     cout << "Modo servidor!" << endl;
+
+    //listen() 
+    listen(servidor, 1);
+    cout << "Servidor ouvindo na porta 6379..." << endl;
+
+    //accept() cliente conecta
+    SOCKET cliente = accept(servidor, nullptr, nullptr);
+    cout << "Cliente conectou!" << endl;
+
+
+    closesocket(cliente);
+    closesocket(servidor);
+    WSACleanup();
 }
 
 int main(int numArgs, char* args[]){        //numArgs = numero de argumentos no terminal 

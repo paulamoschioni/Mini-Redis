@@ -150,3 +150,4 @@ Usei um arquivo separado (`listas.txt`) pra não mudar o formato do `dados.txt`,
 -> accept() : espera e aceita um cliente 
 -> recv()/send() : recebe/ manda dados
 -> closesoket() : encerra a conexão
+
