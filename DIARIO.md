@@ -139,7 +139,7 @@ Usei um arquivo separado (`listas.txt`) pra não mudar o formato do `dados.txt`,
 
 **Conceitos aprendidos:**
 
--> IP: endereço do computador
+-> IP: endereço de um computador
 -> porta: diz qual programa dentro do computador
 -> socket: liga um programa a outro programa. Manda dados por ele com "send" e recebe com "recv"
 -> TCP: regras que garantem que os dados cheguem inteiros e na ordem
