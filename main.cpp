@@ -289,6 +289,7 @@ void modoServidor(){
 
      //recv() ouvir o cliente
     char pedaco[1024];          //guarda as letras que chegaram
+    string acumulado = ""; 
 
     while(true){
         int n = recv(cliente, pedaco, sizeof(pedaco), 0);       //quantas letras chegaram
@@ -297,6 +298,22 @@ void modoServidor(){
             cout << "Cliente desconectou." << endl;
             break;
         }
+
+        acumulado += string(pedaco, n);
+        size_t pos = acumulado.find('\n');      // procura um Enter
+        while(pos != string::npos){             // enquanto achar um Enter...
+            string linha = acumulado.substr(0, pos);   // recorta do começo até o Enter
+            acumulado.erase(0, pos + 1);               // apaga do caderninho o que já recortou
+
+            if(!linha.empty() && linha.back() == '\r'){
+                linha.pop_back();                      // tira o \r que o Windows coloca
+            }
+
+            cout << "Linha completa: " << linha << endl;
+
+            pos = acumulado.find('\n');         
+        }
+    
 
         cout << "Chegou: " << string(pedaco, n) << endl;
         send(cliente, pedaco, n, 0);
