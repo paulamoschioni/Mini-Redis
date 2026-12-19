@@ -134,7 +134,13 @@ Usei um arquivo separado (`listas.txt`) pra não mudar o formato do `dados.txt`,
 -> com "int main(int argc, char* argv[])" o programa, pela chamada no terminal escolhe modo teclado ou modo servidor. 
       .\mini-redis            → modo teclado
       .\mini-redis servidor   → modo servidor
+-> para o servidor, o fluxo de comandos recebidos, ao invés de chegar como várias linhas, chega em caixinhas assim:
+S E T   b   1 \r \n S E T   c   2 \r \n G E T   a \r \n
+              ↑                    ↑               ↑
+          fim do 1º            fim do 2º       fim do 3º
 
+\r é como um lixo que deve ser descartado 
+\n é o sinal de fim do comando
 
 
 **Conceitos aprendidos:**
