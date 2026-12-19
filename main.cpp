@@ -299,6 +299,7 @@ void modoServidor(){
         }
 
         cout << "Chegou: " << string(pedaco, n) << endl;
+        send(cliente, pedaco, n, 0);
     }
 
     closesocket(cliente);
