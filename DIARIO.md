@@ -151,4 +151,8 @@ Usei um arquivo separado (`listas.txt`) pra não mudar o formato do `dados.txt`,
 -> recv()/send() : recebe/ manda dados
 -> closesoket() : encerra a conexão
 
--> Na função "modoServidor", o servidor fica esperando conexões numa porta. Quando um cliente conecta, ele recebe os dados aos pedaços, porque o TCP é um fluxo de bytes. Então vai acumulando numa string e executando cada comando quando chega um \n. Antes de adicionar a rede, eu separei a lógica dos comandos numa função executar, pra usar a mesma lógica no teclado e na rede.
+-> Fluxo da função "modoServidor":
+   1- espera conexões
+   2- recebe os dados aos pedaços, porque o TCP é um fluxo de bytes, quando um cliente conecta
+   3- acumula numa string e executa cada comando 4- Antes de adicionar a rede, eu separei a lógica dos comandos numa função executar, pra usar a mesma lógica no teclado e na rede.
+   ![alt text](image.png)

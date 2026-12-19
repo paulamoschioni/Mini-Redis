@@ -270,7 +270,7 @@ void modoServidor(){
     //socket() conexao
     SOCKET servidor = socket(AF_INET, SOCK_STREAM, 0);  
     cout << "Telefone criado! Numero: " << servidor << endl;
-    
+
     //bind()    
     sockaddr_in endereco;
     endereco.sin_family = AF_INET;
@@ -287,11 +287,26 @@ void modoServidor(){
     SOCKET cliente = accept(servidor, nullptr, nullptr);
     cout << "Cliente conectou!" << endl;
 
+     //recv() ouvir o cliente
+    char pedaco[1024];          //guarda as letras que chegaram
+
+    while(true){
+        int n = recv(cliente, pedaco, sizeof(pedaco), 0);       //quantas letras chegaram
+
+        if(n <= 0){     //sem opcoes especiais
+            cout << "Cliente desconectou." << endl;
+            break;
+        }
+
+        cout << "Chegou: " << string(pedaco, n) << endl;
+    }
 
     closesocket(cliente);
     closesocket(servidor);
     WSACleanup();
 }
+
+
 
 int main(int numArgs, char* args[]){        //numArgs = numero de argumentos no terminal 
                                             // args = string com comando digitado pelo terminal   
