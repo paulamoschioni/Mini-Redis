@@ -7,6 +7,9 @@ OBS:
  g++ -std=c++17 -Wall -o mini-redis main.cpp -lws2_32
  ./mini-redis.exe servidor
 
+https://claude.ai/artifact/5czsRBeeoLR7f5fwmyjENU 
+link para artefato sobre funcionamento do redis
+
 ## 09/12/2026 - Etapa 1(loop de comandos com SET, GET e DEL em um unordered_map)
 **Decisões técnicas feitas:**
 
