@@ -309,14 +309,21 @@ void modoServidor(){
                 linha.pop_back();                      // tira o \r que o Windows coloca
             }
 
-            cout << "Linha completa: " << linha << endl;
+            stringstream ss(linha);
+            vector<string> partes;
+            string palavra;
+            while(ss >> palavra){
+                partes.push_back(palavra);
+            }
+            
+            if(!partes.empty()){
+                string resposta = executar(partes) + "\n";
+                send(cliente, resposta.c_str(), resposta.size(), 0);
+            }
 
-            pos = acumulado.find('\n');         
+            pos = acumulado.find('\n');       
         }
     
-
-        cout << "Chegou: " << string(pedaco, n) << endl;
-        send(cliente, pedaco, n, 0);
     }
 
     closesocket(cliente);
