@@ -282,7 +282,9 @@ void modoServidor(){
     //listen() 
     listen(servidor, 1);
     cout << "Servidor ouvindo na porta 6379..." << endl;
-    
+    bool ligado = true;                         
+    while(ligado){
+
     //accept() cliente conecta
     SOCKET cliente = accept(servidor, nullptr, nullptr);
     cout << "Cliente conectou!" << endl;
@@ -291,13 +293,15 @@ void modoServidor(){
     char pedaco[1024];          //guarda as letras que chegaram
     string acumulado = ""; 
 
-    while(true){
+    bool conectado = true;      
+    while(conectado){   
         int n = recv(cliente, pedaco, sizeof(pedaco), 0);       //quantas letras chegaram
 
         if(n <= 0){     //sem opcoes especiais
             cout << "Cliente desconectou." << endl;
             break;
         }
+
 
         acumulado += string(pedaco, n);
         size_t pos = acumulado.find('\n');      // procura um Enter
@@ -315,22 +319,41 @@ void modoServidor(){
             while(ss >> palavra){
                 partes.push_back(palavra);
             }
-            
+
             if(!partes.empty()){
-                string resposta = executar(partes) + "\n";
-                send(cliente, resposta.c_str(), resposta.size(), 0);
-            }
+                string resposta;
+
+                if(partes[0] == "QUIT" || partes[0] == "Quit" || partes[0] == "quit"){
+                    resposta = "OK";
+                    conectado = false;
+                }
+                else if(partes[0] == "SHUTDOWN" || partes[0] == "Shutdown" || partes[0] == "shutdown"){   //desliga servidor e  a conversa com o cliente
+                    resposta = "OK";
+                    conectado = false;
+                    ligado = false;
+                }
+                else{
+                    resposta = executar(partes);
+                }
+
+    resposta += "\n";
+    send(cliente, resposta.c_str(), resposta.size(), 0);
+    }
 
             pos = acumulado.find('\n');       
         }
     
     }
 
-    closesocket(cliente);
+    closesocket(cliente);   // desliga a ligação com esse cliente
+    salvarBanco();
+    salvarListas();
+    cout << "Dados salvos. Esperando o proximo cliente..." << endl;
+    }    
+
     closesocket(servidor);
     WSACleanup();
-}
-
+}              
 
 
 int main(int numArgs, char* args[]){        //numArgs = numero de argumentos no terminal 
