@@ -163,9 +163,12 @@ S E T   b   1 \r \n S E T   c   2 \r \n G E T   a \r \n
 -> accept() : espera e aceita um cliente 
 -> recv()/send() : recebe/ manda dados
 -> closesoket() : encerra a conexão
+-> send(sock, mensagem.c_str(), mensagem.size(), 0) : envia uma mensagem para um servidor, o tamanho da mensagem e a quantidade de caractéres especiais
+-> WSACleanup() : limpa WSA (Windows Socekts Api)
+
 
 -> Fluxo da função "modoServidor":
    1- espera conexões
    2- recebe os dados aos pedaços, porque o TCP é um fluxo de bytes, quando um cliente conecta
    3- acumula numa string e executa cada comando 4- Antes de adicionar a rede, eu separei a lógica dos comandos numa função executar, pra usar a mesma lógica no teclado e na rede.
-   ![alt text](image.png)
+   ![fluxo do servidor](image.png)
