@@ -1,0 +1,23 @@
+SET nome Paula
+GET nome
+GET naoexiste
+SET
+FOO
+DEL nome
+DEL nome
+GET nome
+LPUSH t a
+LPUSH t b
+LRANGE t 0 -1
+LPOP t
+LPOP t
+LPOP t
+SET x 1
+LPUSH x a
+LRANGE x 0 -1
+LPUSH y a
+GET y
+SET y oi
+GET y
+SET temp 1 EX abc
+QUIT
