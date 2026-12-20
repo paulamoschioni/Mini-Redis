@@ -3,6 +3,10 @@ OBS:
  g++ -std=c++17 -Wall -o mini-redis main.cpp
  ./mini-redis.exe
 
+
+ g++ -std=c++17 -Wall -o mini-redis main.cpp -lws2_32
+ ./mini-redis.exe servidor
+
 ## 09/12/2026 - Etapa 1(loop de comandos com SET, GET e DEL em um unordered_map)
 **Decisões técnicas feitas:**
 
