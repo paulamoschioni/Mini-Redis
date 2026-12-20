@@ -1,0 +1,24 @@
+Arquivo não existe.> OK
+> "Paula"
+> (nil)
+> (error) ERR wrong number of arguments for 'set' command
+> (error) err unknown command FOO
+> (integer) 1
+> (integer) 0
+> (nil)
+> (integer) 1
+> (integer) 2
+> 1) "b"
+2) "a"
+> "b"
+> "a"
+> (nil)
+> OK
+> (error) WRONGTYPE Operation against a key holding the wrong kind of value
+> (error) WRONGTYPE Operation against a key holding the wrong kind of value
+> (integer) 1
+> (error) WRONGTYPE Operation against a key holding the wrong kind of value
+> OK
+> "oi"
+> (error) ERR value is not an integer or out of range
+> OK
