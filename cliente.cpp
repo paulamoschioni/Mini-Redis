@@ -26,7 +26,41 @@ int main(){
     }
     cout << "Conectado ao mini Redis!" << endl;
 
-    // (a conversa entra aqui na parte 2)
+
+    string linha;
+    char pedaco[1024];
+
+    while(true){
+        cout << "> ";
+        getline(cin, linha);
+        if(linha.empty()){
+            continue;                   // Enter sozinho: pergunta de novo
+        }
+
+        // mandar pro servidor, com \n no fim
+        string mensagem = linha + "\n";
+        send(sock, mensagem.c_str(), mensagem.size(), 0);
+
+        // juntar os pedaços até a resposta terminar com \n
+        string resposta = "";
+        while(resposta.empty() || resposta.back() != '\n'){
+            int n = recv(sock, pedaco, sizeof(pedaco), 0);
+            if(n <= 0){
+                cout << "O servidor desconectou." << endl;
+                closesocket(sock);
+                WSACleanup();
+                return 1;
+            }
+            resposta += string(pedaco, n);
+        }
+
+        // mostrar (a resposta já tem o \n do fim)
+        cout << resposta;
+
+        if(linha == "QUIT" || linha == "quit" || linha == "SHUTDOWN" || linha == "shutdown"){
+            break;
+        }
+    }
 
     // 5. desligar
     closesocket(sock);
