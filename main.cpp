@@ -305,7 +305,7 @@ void modoServidor(){
 
         acumulado += string(pedaco, n);
         size_t pos = acumulado.find('\n');      // procura um Enter
-        while(pos != string::npos){             // enquanto achar um Enter...
+        while(conectado && pos != string::npos){            // enquanto achar um Enter...
             string linha = acumulado.substr(0, pos);   // recorta do começo até o Enter
             acumulado.erase(0, pos + 1);               // apaga do caderninho o que já recortou
 

@@ -1,0 +1,2 @@
+cidades 3 rj sp bh
+t 2 b a
